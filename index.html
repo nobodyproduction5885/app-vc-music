@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111317" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>VC Music</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./version-lab.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <input id="audio-file-input" type="file" accept="audio/*" hidden multiple />
+    <input id="stem-file-input" type="file" accept="audio/wav,.wav,.wave" hidden multiple />
+    <input id="project-file-input" type="file" accept=".json,.vcmusic.json,application/json" hidden />
+
+    <dialog id="commit-dialog" aria-labelledby="commit-dialog-title" aria-describedby="commit-dialog-description">
+      <form method="dialog" class="dialog-form" id="commit-form">
+        <h2 id="commit-dialog-title">Save version</h2>
+        <p id="commit-dialog-description">Describe the musical change. This becomes part of the permanent project history.</p>
+        <label>
+          Version message
+          <input id="commit-message" autocomplete="off" maxlength="120" placeholder="Shorten intro and rebalance vocals" />
+        </label>
+        <div class="dialog-actions">
+          <button type="submit" value="cancel" class="button ghost" data-action-id="cancel-dialog">Cancel</button>
+          <button type="submit" value="default" id="commit-submit" class="button primary" data-action-id="save-version">Save version</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="merge-dialog" aria-label="Merge changes">
+      <form method="dialog" class="dialog-form wide" id="merge-form">
+        <div id="merge-dialog-content"></div>
+      </form>
+    </dialog>
+
+    <dialog id="name-dialog" aria-labelledby="name-dialog-title" aria-describedby="name-dialog-description">
+      <form method="dialog" class="dialog-form" id="name-form">
+        <h2 id="name-dialog-title">Name variation</h2>
+        <p id="name-dialog-description">Choose a concise name for this musical direction.</p>
+        <label>
+          Variation name
+          <input id="name-dialog-input" autocomplete="off" maxlength="64" />
+        </label>
+        <div class="dialog-actions">
+          <button type="submit" value="cancel" class="button ghost" data-action-id="cancel-dialog">Cancel</button>
+          <button type="submit" value="default" class="button primary" data-action-id="create-variation">Create variation</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="./src/ui/app.js"></script>
+    <script type="module" src="./src/ui/versionLab.js"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>VC Music</title>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#15171c" stroke="#414958" stroke-width="2"/>
+  <path d="M8 34h9l6-16 10 29 8-23 6 10h9"
+        fill="none" stroke="#79e3be" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
