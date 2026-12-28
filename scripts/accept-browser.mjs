@@ -80,7 +80,7 @@ const readGit = (...args) => {
 const expectedHead = readGit('rev-parse', 'HEAD');
 const branch = readGit('branch', '--show-current');
 if (!branch || readGit('status', '--porcelain=v1', '--untracked-files=all')) throw new Error('Expected a clean named VC Music branch.');
-if (!/^(https:\/\/github\.com\/Nobodyworld\/app-vc-music(?:\.git)?|git@github\.com:Nobodyworld\/app-vc-music\.git)$/i.test(readGit('remote','get-url','origin'))) {
+if (!/^(https:\/\/github\.com\/nobodyproduction5885\/app-vc-music(?:\.git)?|git@github\.com:nobodyproduction5885\/app-vc-music\.git)$/i.test(readGit('remote','get-url','origin'))) {
   throw new Error('Unexpected VC Music source remote.');
 }
 const browserDefaults = process.platform === 'win32' ? [
